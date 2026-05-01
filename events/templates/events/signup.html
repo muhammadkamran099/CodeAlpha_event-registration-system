@@ -1,0 +1,28 @@
+{% extends 'events/base.html' %}
+
+{% block content %}
+{% if error %}
+  <div class="alert alert-danger">
+    {{ error }}
+  </div>
+{% endif %}
+<div class="card shadow p-4">
+  <h3 class="mb-3">Signup</h3>
+
+  <form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+      <label>Username</label>
+      <input type="text" name="username" class="form-control">
+    </div>
+
+    <div class="mb-3">
+      <label>Password</label>
+      <input type="password" name="password" class="form-control">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Signup</button>
+  </form>
+</div>
+{% endblock %}

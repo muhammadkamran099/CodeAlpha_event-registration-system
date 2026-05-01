@@ -1,0 +1,25 @@
+{% extends 'events/base.html' %}
+
+{% block content %}
+<h2 class="mb-4">My Registrations</h2>
+
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for reg in regs %}
+    <tr>
+      <td>{{ reg.event.title }}</td>
+      <td>
+        <a href="{% url 'cancel_registration' reg.id %}" class="btn btn-danger btn-sm">Cancel</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}
